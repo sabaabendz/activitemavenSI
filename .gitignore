@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Projet collègue — NE PAS pusher ###
+collegue-project/
+
+### Postman (optionnel) ###
+.postman/
+postman/

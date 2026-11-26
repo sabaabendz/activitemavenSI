@@ -1,16 +1,20 @@
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.math.BigDecimal;
-import java.util.List;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 
 @Entity
@@ -18,6 +22,8 @@ import java.util.ArrayList;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@ToString
 public class Vehicule {
 
     @Id
@@ -45,7 +51,6 @@ public class Vehicule {
     private StatutVehicule statut;
 
 
-
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "vehicule_equipement",
@@ -55,14 +60,22 @@ public class Vehicule {
     private Set<Equipement> equipements = new HashSet<>();
 
 
+    @JsonBackReference("agence-vehicules")
     @ManyToOne(fetch = FetchType.LAZY)
     private Agence agence;
 
 
+    @JsonManagedReference("vehicule-maintenances")
     @OneToMany(
             mappedBy = "vehicule",
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY
     )
+    @ToString.Exclude
     private List<Maintenance> maintenances = new ArrayList<>();
+
+    @JsonManagedReference("vehicule-reservations")
+    @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
+    @ToString.Exclude
+    private List<Reservation> reservations = new ArrayList<>();
 }

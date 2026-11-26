@@ -1,11 +1,15 @@
 
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.time.LocalDate;
 
@@ -14,6 +18,8 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@ToString
 public class Reservation {
 
     @Id
@@ -27,20 +33,22 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
 
-
+    @JsonBackReference("client-reservations")
     @ManyToOne(fetch = FetchType.LAZY)
     private Client client;
 
-
-
+    @JsonBackReference("vehicule-reservations")
+    @JoinColumn(name = "id_vehicule")
     @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     private Vehicule vehicule;
 
-
+    @JsonManagedReference("contrat-reservation")
     @OneToOne(
             mappedBy = "reservation",
             cascade = CascadeType.ALL,
             fetch = FetchType.LAZY
     )
+    @ToString.Exclude
     private Contrat contrat;
 }

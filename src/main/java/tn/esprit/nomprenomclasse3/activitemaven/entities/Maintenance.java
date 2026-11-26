@@ -1,11 +1,14 @@
 
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.time.LocalDate;
 
@@ -14,6 +17,8 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@ToString
 public class Maintenance {
 
     @Id
@@ -24,8 +29,11 @@ public class Maintenance {
 
     private LocalDate dateFin;
 
+    @Column(length = 500)
     private String description;
 
+    @JsonBackReference("vehicule-maintenances")
     @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     private Vehicule vehicule;
 }
