@@ -16,7 +16,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-
 @Entity
 @Getter
 @Setter
@@ -50,20 +49,20 @@ public class Vehicule {
     @Column(nullable = false, length = 20)
     private StatutVehicule statut;
 
-
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "vehicule_equipement",
             joinColumns = @JoinColumn(name = "vehicule_id_vehicule"),
             inverseJoinColumns = @JoinColumn(name = "equipement_id_equipement")
     )
+    @ToString.Exclude
+    @Builder.Default
     private Set<Equipement> equipements = new HashSet<>();
-
 
     @JsonBackReference("agence-vehicules")
     @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     private Agence agence;
-
 
     @JsonManagedReference("vehicule-maintenances")
     @OneToMany(
@@ -72,10 +71,46 @@ public class Vehicule {
             fetch = FetchType.LAZY
     )
     @ToString.Exclude
+    @Builder.Default
     private List<Maintenance> maintenances = new ArrayList<>();
 
     @JsonManagedReference("vehicule-reservations")
     @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
     @ToString.Exclude
+    @Builder.Default
     private List<Reservation> reservations = new ArrayList<>();
+
+    public void addEquipement(Equipement equipement) {
+        this.equipements.add(equipement);
+        equipement.getVehicules().add(this);
+    }
+
+    public void removeEquipement(Equipement equipement) {
+        this.equipements.remove(equipement);
+        equipement.getVehicules().remove(this);
+    }
+
+    public void addMaintenance(Maintenance maintenance) {
+        if (!this.maintenances.contains(maintenance)) {
+            this.maintenances.add(maintenance);
+        }
+        maintenance.setVehicule(this);
+    }
+
+    public void removeMaintenance(Maintenance maintenance) {
+        this.maintenances.remove(maintenance);
+        maintenance.setVehicule(null);
+    }
+
+    public void addReservation(Reservation reservation) {
+        if (!this.reservations.contains(reservation)) {
+            this.reservations.add(reservation);
+        }
+        reservation.setVehicule(this);
+    }
+
+    public void removeReservation(Reservation reservation) {
+        this.reservations.remove(reservation);
+        reservation.setVehicule(null);
+    }
 }

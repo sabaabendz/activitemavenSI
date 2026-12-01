@@ -1,47 +1,51 @@
 package tn.esprit.nomprenomclasse3.activitemaven.services.impl;
 
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.nomprenomclasse3.activitemaven.entities.Client;
+import tn.esprit.nomprenomclasse3.activitemaven.exception.ResourceNotFoundException;
 import tn.esprit.nomprenomclasse3.activitemaven.repository.IClientRepository;
 import tn.esprit.nomprenomclasse3.activitemaven.services.IClientServices;
+
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
 public class ClientServiceImpl implements IClientServices {
+
     private final IClientRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Client getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Client not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Client", id));
     }
 
     @Override
+    @Transactional
     public Client add(Client entity) {
         return repository.save(entity);
     }
 
     @Override
+    @Transactional
     public Client update(Client entity) {
         if (entity.getIdClient() == null) {
-            throw new IllegalArgumentException("An id is required to update a Client.");
+            throw new IllegalArgumentException("Un id est requis pour mettre à jour un Client.");
         }
         if (!repository.existsById(entity.getIdClient())) {
-            throw new EntityNotFoundException("Client not found with id: " + entity.getIdClient());
+            throw new ResourceNotFoundException("Client", entity.getIdClient());
         }
         return repository.save(entity);
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Client not found with id: " + id);
+            throw new ResourceNotFoundException("Client", id);
         }
         repository.deleteById(id);
     }
@@ -52,4 +56,3 @@ public class ClientServiceImpl implements IClientServices {
         return repository.findAll();
     }
 }
-

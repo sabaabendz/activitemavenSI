@@ -14,6 +14,7 @@ public interface MaintenanceMapper {
     @Mapping(source = "vehicule.idVehicule", target = "idVehicule")
     MaintenanceDTO toDTO(Maintenance maintenance);
 
+    @Mapping(target = "idMaintenance", ignore = true)
     @Mapping(target = "vehicule", ignore = true)
     Maintenance toEntity(MaintenanceDTO dto);
 }

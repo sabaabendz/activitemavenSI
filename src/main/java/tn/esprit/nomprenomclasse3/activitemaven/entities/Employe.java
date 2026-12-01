@@ -1,4 +1,3 @@
-
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
@@ -34,5 +33,6 @@ public class Employe {
 
     @JsonBackReference("agence-employes")
     @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     private Agence agence;
 }

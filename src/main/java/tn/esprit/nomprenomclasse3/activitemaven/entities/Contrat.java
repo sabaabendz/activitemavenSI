@@ -1,4 +1,3 @@
-
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
@@ -43,10 +42,24 @@ public class Contrat {
             fetch = FetchType.LAZY
     )
     @ToString.Exclude
+    @Builder.Default
     private List<Paiement> paiements = new ArrayList<>();
 
     @JsonBackReference("contrat-reservation")
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_reservation")
+    @ToString.Exclude
     private Reservation reservation;
+
+    public void addPaiement(Paiement paiement) {
+        if (!this.paiements.contains(paiement)) {
+            this.paiements.add(paiement);
+        }
+        paiement.setContrat(this);
+    }
+
+    public void removePaiement(Paiement paiement) {
+        this.paiements.remove(paiement);
+        paiement.setContrat(null);
+    }
 }

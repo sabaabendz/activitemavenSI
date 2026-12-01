@@ -12,6 +12,9 @@ public interface IReservationServices {
     void deleteById(Long id);
     List<Reservation> findAll();
 
+    // Complémentaire Atelier 8 : créer une réservation pour un client et un véhicule
+    Reservation creerReservation(Long clientId, Long vehiculeId, Reservation reservation);
+
     // Trouver les réservations d'un client par email
     List<Reservation> findByClientEmail(String email);
 

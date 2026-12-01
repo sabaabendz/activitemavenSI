@@ -1,4 +1,3 @@
-
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
@@ -38,15 +37,39 @@ public class Agence {
     @Column(length = 20)
     private String telephone;
 
-
     @JsonManagedReference("agence-vehicules")
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     @ToString.Exclude
+    @Builder.Default
     private List<Vehicule> vehicules = new ArrayList<>();
-
 
     @JsonManagedReference("agence-employes")
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     @ToString.Exclude
+    @Builder.Default
     private List<Employe> employes = new ArrayList<>();
+
+    public void addEmploye(Employe employe) {
+        if (!this.employes.contains(employe)) {
+            this.employes.add(employe);
+        }
+        employe.setAgence(this);
+    }
+
+    public void removeEmploye(Employe employe) {
+        this.employes.remove(employe);
+        employe.setAgence(null);
+    }
+
+    public void addVehicule(Vehicule vehicule) {
+        if (!this.vehicules.contains(vehicule)) {
+            this.vehicules.add(vehicule);
+        }
+        vehicule.setAgence(this);
+    }
+
+    public void removeVehicule(Vehicule vehicule) {
+        this.vehicules.remove(vehicule);
+        vehicule.setAgence(null);
+    }
 }

@@ -1,4 +1,3 @@
-
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
@@ -44,7 +43,6 @@ public class Client {
 
     private LocalDate dateInscription;
 
-
     @JsonManagedReference("client-reservations")
     @OneToMany(
             mappedBy = "client",
@@ -52,5 +50,18 @@ public class Client {
             fetch = FetchType.LAZY
     )
     @ToString.Exclude
+    @Builder.Default
     private List<Reservation> reservations = new ArrayList<>();
+
+    public void addReservation(Reservation reservation) {
+        if (!this.reservations.contains(reservation)) {
+            this.reservations.add(reservation);
+        }
+        reservation.setClient(this);
+    }
+
+    public void removeReservation(Reservation reservation) {
+        this.reservations.remove(reservation);
+        reservation.setClient(null);
+    }
 }

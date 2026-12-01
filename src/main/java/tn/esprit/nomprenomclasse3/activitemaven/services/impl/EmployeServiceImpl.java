@@ -1,47 +1,51 @@
 package tn.esprit.nomprenomclasse3.activitemaven.services.impl;
 
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.nomprenomclasse3.activitemaven.entities.Employe;
+import tn.esprit.nomprenomclasse3.activitemaven.exception.ResourceNotFoundException;
 import tn.esprit.nomprenomclasse3.activitemaven.repository.IEmployeRepository;
 import tn.esprit.nomprenomclasse3.activitemaven.services.IEmployeServices;
+
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional
 public class EmployeServiceImpl implements IEmployeServices {
+
     private final IEmployeRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Employe getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Employe not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Employe", id));
     }
 
     @Override
+    @Transactional
     public Employe add(Employe entity) {
         return repository.save(entity);
     }
 
     @Override
+    @Transactional
     public Employe update(Employe entity) {
         if (entity.getIdEmploye() == null) {
-            throw new IllegalArgumentException("An id is required to update a Employe.");
+            throw new IllegalArgumentException("Un id est requis pour mettre à jour un Employe.");
         }
         if (!repository.existsById(entity.getIdEmploye())) {
-            throw new EntityNotFoundException("Employe not found with id: " + entity.getIdEmploye());
+            throw new ResourceNotFoundException("Employe", entity.getIdEmploye());
         }
         return repository.save(entity);
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Employe not found with id: " + id);
+            throw new ResourceNotFoundException("Employe", id);
         }
         repository.deleteById(id);
     }
@@ -52,4 +56,3 @@ public class EmployeServiceImpl implements IEmployeServices {
         return repository.findAll();
     }
 }
-

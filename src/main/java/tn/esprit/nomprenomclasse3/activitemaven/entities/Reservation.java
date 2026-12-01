@@ -1,4 +1,3 @@
-
 package tn.esprit.nomprenomclasse3.activitemaven.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
@@ -35,6 +34,7 @@ public class Reservation {
 
     @JsonBackReference("client-reservations")
     @ManyToOne(fetch = FetchType.LAZY)
+    @ToString.Exclude
     private Client client;
 
     @JsonBackReference("vehicule-reservations")
@@ -51,4 +51,18 @@ public class Reservation {
     )
     @ToString.Exclude
     private Contrat contrat;
+
+    public void assignerContrat(Contrat contrat) {
+        this.contrat = contrat;
+        if (contrat != null) {
+            contrat.setReservation(this);
+        }
+    }
+
+    public void retirerContrat() {
+        if (this.contrat != null) {
+            this.contrat.setReservation(null);
+            this.contrat = null;
+        }
+    }
 }
